@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
-import 'package:tasky/Screens/complete_screen.dart';
-import 'package:tasky/Screens/home_screen.dart';
-import 'package:tasky/Screens/profile.dart';
-import 'package:tasky/Screens/todo_screen.dart';
+import 'package:tasky/features/navigation/complete_screen.dart';
+import 'package:tasky/features/home/home_screen.dart';
+import 'package:tasky/features/profile/profile.dart';
+import 'package:tasky/features/navigation/todo_screen.dart';
 
 class MainScreen extends StatefulWidget {
   const MainScreen({super.key});

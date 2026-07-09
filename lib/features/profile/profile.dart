@@ -3,11 +3,11 @@ import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:path_provider/path_provider.dart';
-import 'package:tasky/Screens/login_screen.dart';
-import 'package:tasky/Screens/user_details_screen.dart';
+import 'package:tasky/features/welcome/login_screen.dart';
+import 'package:tasky/features/profile/user_details_screen.dart';
 import 'package:tasky/helper/custom_svg_picture.dart';
-import 'package:tasky/theme/theme_controller.dart';
-import '../services/preferences_manager.dart';
+import '../../core/theme/theme_controller.dart';
+import '../../services/preferences_manager.dart';
 
 class ProfileScreen extends StatefulWidget {
   const ProfileScreen({super.key});

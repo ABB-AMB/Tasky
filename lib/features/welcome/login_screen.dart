@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
-import 'package:tasky/Screens/main_screen.dart';
+import 'package:tasky/features/navigation/main_screen.dart';
 import 'package:tasky/helper/custom_svg_picture.dart';
 import 'package:tasky/helper/custom_text_form_field.dart';
 import 'package:tasky/services/preferences_manager.dart';

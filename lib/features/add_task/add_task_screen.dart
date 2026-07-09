@@ -4,7 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:tasky/helper/custom_text_form_field.dart';
 import 'package:tasky/models/taskModel.dart';
 
-import '../services/preferences_manager.dart';
+import '../../services/preferences_manager.dart';
 
 class AddTaskScreen extends StatefulWidget {
   const AddTaskScreen({super.key});

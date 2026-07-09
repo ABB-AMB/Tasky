@@ -1,10 +1,12 @@
 import 'package:flutter/material.dart';
-import 'package:tasky/Screens/login_screen.dart';
-import 'package:tasky/Screens/main_screen.dart';
+import 'package:tasky/features/welcome/login_screen.dart';
+import 'package:tasky/features/navigation/main_screen.dart';
 import 'package:tasky/services/preferences_manager.dart';
-import 'package:tasky/theme/dark_theme.dart';
-import 'package:tasky/theme/light_theme.dart';
-import 'package:tasky/theme/theme_controller.dart';
+
+import 'core/theme/dark_theme.dart';
+import 'core/theme/light_theme.dart';
+import 'core/theme/theme_controller.dart';
+
 void main()async {
   WidgetsFlutterBinding.ensureInitialized();
   await PreferencesManager().init();

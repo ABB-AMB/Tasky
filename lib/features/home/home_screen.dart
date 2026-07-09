@@ -2,14 +2,14 @@ import 'dart:convert';
 import 'dart:io';
 import 'dart:math';
 import 'package:flutter/material.dart';
-import 'package:tasky/Screens/add_task_screen.dart';
+import 'package:tasky/features/add_task/add_task_screen.dart';
 import 'package:tasky/helper/custom_svg_picture.dart';
-import 'package:tasky/helper/high_tasks_listview.dart';
+import 'package:tasky/features/tasks/high_tasks_listview.dart';
 import 'package:tasky/models/taskModel.dart';
-import 'package:tasky/theme/theme_controller.dart';
-import '../helper/CustomeCheckbox.dart';
-import '../helper/sliver_tasks_listview.dart';
-import '../services/preferences_manager.dart';
+import '../../core/theme/theme_controller.dart';
+import '../../helper/CustomeCheckbox.dart';
+import '../tasks/sliver_tasks_listview.dart';
+import '../../services/preferences_manager.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});

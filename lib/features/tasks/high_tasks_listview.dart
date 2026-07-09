@@ -1,10 +1,10 @@
 import 'dart:convert';
 
 import 'package:flutter/material.dart';
-import 'package:tasky/helper/tasks_listview.dart';
+import 'package:tasky/features/tasks/tasks_listview.dart';
 import 'package:tasky/models/taskModel.dart';
 
-import '../services/preferences_manager.dart';
+import '../../services/preferences_manager.dart';
 
 class HighTasksListView extends StatefulWidget {
   const HighTasksListView({

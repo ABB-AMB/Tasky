@@ -4,8 +4,7 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:tasky/enums/task_item_actions_enum.dart';
 import 'package:tasky/models/taskModel.dart';
-import 'package:tasky/theme/theme_controller.dart';
-
+import '../core/theme/theme_controller.dart';
 import '../services/preferences_manager.dart';
 import 'CustomeCheckbox.dart';
 import 'custom_text_form_field.dart';
