@@ -1,7 +1,5 @@
-import 'dart:convert';
-
 import 'package:flutter/material.dart';
-import 'package:tasky/helper/taskItem.dart';
+import 'package:tasky/core/helper/taskItem.dart';
 import 'package:tasky/models/taskModel.dart';
 
 class TasksListView extends StatefulWidget {
@@ -35,7 +33,7 @@ class _TasksListViewState extends State<TasksListView> {
               index: index,
               onCheck: widget.onCheck,
               onDelete: widget.onDelete,
-              onEdit:widget.onEdit,
+              onEdit: widget.onEdit,
             );
           },
           separatorBuilder: (BuildContext context, int index) {

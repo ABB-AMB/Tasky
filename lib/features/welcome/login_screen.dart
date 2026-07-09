@@ -1,8 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_svg/svg.dart';
 import 'package:tasky/features/navigation/main_screen.dart';
-import 'package:tasky/helper/custom_svg_picture.dart';
-import 'package:tasky/helper/custom_text_form_field.dart';
+import 'package:tasky/core/helper/custom_svg_picture.dart';
+import 'package:tasky/core/helper/custom_text_form_field.dart';
 import 'package:tasky/services/preferences_manager.dart';
 
 class LoginScreen extends StatelessWidget {
@@ -20,22 +19,23 @@ class LoginScreen extends StatelessWidget {
             key: _key,
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [SizedBox(height: 50,),
+              children: [
+                SizedBox(height: 50),
                 Row(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
-
-                    CustomSvgPicture.withoutColor(path:
-                      'lib/assets/images/logo.svg',
+                    CustomSvgPicture.withoutColor(
+                      path: 'lib/assets/images/logo.svg',
                       height: 42,
                       width: 42,
                     ),
                     SizedBox(width: 16),
                     Text(
                       "Tasky",
-                      style: Theme.of(context).textTheme.displayMedium!.copyWith(fontSize: 28)
-                      ),
-
+                      style: Theme.of(
+                        context,
+                      ).textTheme.displayMedium!.copyWith(fontSize: 28),
+                    ),
                   ],
                 ),
                 SizedBox(height: 108),
@@ -45,10 +45,10 @@ class LoginScreen extends StatelessWidget {
                     SizedBox(width: 16),
                     Text(
                       "Welcome To Tasky ",
-                      style: Theme.of(context).textTheme.displayMedium
+                      style: Theme.of(context).textTheme.displayMedium,
                     ),
-                    CustomSvgPicture.withoutColor(path:
-                      'lib/assets/images/waving_hand.svg',
+                    CustomSvgPicture.withoutColor(
+                      path: 'lib/assets/images/waving_hand.svg',
                       height: 28,
                       width: 28,
                     ),
@@ -58,10 +58,12 @@ class LoginScreen extends StatelessWidget {
                 Text(
                   "Your productivity journey starts here.",
                   textAlign: TextAlign.center,
-                  style: Theme.of(context).textTheme.displaySmall!.copyWith(fontSize: 16),
+                  style: Theme.of(
+                    context,
+                  ).textTheme.displaySmall!.copyWith(fontSize: 16),
                 ),
-                CustomSvgPicture.withoutColor(path:
-                  "lib/assets/images/pana.svg",
+                CustomSvgPicture.withoutColor(
+                  path: "lib/assets/images/pana.svg",
                   width: 343,
                   height: 290,
                 ),

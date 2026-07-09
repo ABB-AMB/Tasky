@@ -1,15 +1,15 @@
 import 'dart:convert';
-import 'dart:io';
-import 'dart:math';
 import 'package:flutter/material.dart';
 import 'package:tasky/features/add_task/add_task_screen.dart';
-import 'package:tasky/helper/custom_svg_picture.dart';
+import 'package:tasky/core/helper/custom_svg_picture.dart';
 import 'package:tasky/features/tasks/high_tasks_listview.dart';
 import 'package:tasky/models/taskModel.dart';
 import '../../core/theme/theme_controller.dart';
-import '../../helper/CustomeCheckbox.dart';
+import '../../core/helper/CustomeCheckbox.dart';
 import '../tasks/sliver_tasks_listview.dart';
 import '../../services/preferences_manager.dart';
+import 'components/achieved_tasks.dart';
+import 'components/home_screen_appbar.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
@@ -88,44 +88,16 @@ class _HomeScreenState extends State<HomeScreen> {
             if (isAdded != null && isAdded) {
               getTasksList();
             }
-            print("Adding state : " + isAdded.toString());
           },
         ),
       ),
       body: CustomScrollView(
         slivers: [
           SliverToBoxAdapter(
-            child: Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: [
-                CircleAvatar(
-                  child: Image(
-                    height: 42,
-                    width: 42,
-                    image: imagePath ==null ? AssetImage("lib/assets/images/person.png") : FileImage(File(imagePath!)),
-                  ),
-                ),
-                SizedBox(width: 8),
-                Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      "Good Evening ,$userName ",
-                      style: Theme.of(
-                        context,
-                      ).textTheme.displaySmall!.copyWith(fontSize: 16),
-                    ),
-                    Text(
-                      motivation_quote,
-                      style: Theme.of(
-                        context,
-                      ).textTheme.displaySmall!.copyWith(fontSize: 14),
-                    ),
-                  ],
-                ),
-                SizedBox(width: 8),
-                IconButton(onPressed: () {}, icon: Icon(Icons.sunny, size: 34)),
-              ],
+            child: HomeScreenAppBar(
+              imagePath: imagePath,
+              userName: userName,
+              motivation_quote: motivation_quote,
             ),
           ),
           SliverToBoxAdapter(child: SizedBox(height: 16)),
@@ -152,57 +124,10 @@ class _HomeScreenState extends State<HomeScreen> {
           ),
           SliverToBoxAdapter(child: SizedBox(height: 16)),
           SliverToBoxAdapter(
-            child: Container(
-              height: 72,
-              width: double.infinity,
-              padding: EdgeInsets.all(6),
-              decoration: BoxDecoration(
-                color: Theme.of(context).colorScheme.primaryContainer,
-                borderRadius: BorderRadius.circular(16),
-              ),
-              child: Padding(
-                padding: const EdgeInsets.all(8.0),
-                child: Row(
-                  crossAxisAlignment: CrossAxisAlignment.center,
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [
-                    Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(
-                          "Achieved Tasks",
-                          style: Theme.of(context).textTheme.labelLarge,
-                        ),
-                        Text(
-                          "$totalDoneTasks Out of $totalTasks Done ",
-                          style: Theme.of(context).textTheme.labelMedium,
-                        ),
-                      ],
-                    ),
-                    Stack(
-                      alignment: Alignment.center,
-                      children: [
-                        Transform.rotate(
-                          angle: -pi / 2,
-                          child: Container(
-                            width: 48,
-                            height: 48,
-                            child: CircularProgressIndicator(
-                              strokeWidth: 4,
-                              value: percent.toDouble(),
-                              color: Color(0xff15B86C),
-                            ),
-                          ),
-                        ),
-                        Text(
-                          "${(percent * 100).toInt()}%",
-                          style: Theme.of(context).textTheme.labelLarge,
-                        ),
-                      ],
-                    ),
-                  ],
-                ),
-              ),
+            child: AchievedTasks(
+              totalDoneTasks: totalDoneTasks,
+              totalTasks: totalTasks,
+              percent: percent,
             ),
           ),
           SliverToBoxAdapter(child: SizedBox(height: 8)),
@@ -252,23 +177,23 @@ class _HomeScreenState extends State<HomeScreen> {
                                                           ),
                                                     )
                                                     .toList();
-                                            setState(() async {
-                                              task.isDone = value ?? false;
-                                              dataList[tasks.indexOf(task)]
-                                                      .isDone =
-                                                  tasks[tasks.indexOf(task)]
-                                                      .isDone;
-                                              final encodedTasks = jsonEncode(
-                                                dataList,
-                                              );
-                                              await PreferencesManager()
-                                                  .setString(
-                                                    "tasks",
-                                                    encodedTasks,
-                                                  );
-                                              _calculateTasksProgress();
-                                              _getHighPriorityTasks();
-                                            });
+
+                                            task.isDone = value ?? false;
+                                            dataList[tasks.indexOf(task)]
+                                                    .isDone =
+                                                tasks[tasks.indexOf(task)]
+                                                    .isDone;
+                                            final encodedTasks = jsonEncode(
+                                              dataList,
+                                            );
+                                            await PreferencesManager()
+                                                .setString(
+                                                  "tasks",
+                                                  encodedTasks,
+                                                );
+                                            _calculateTasksProgress();
+                                            _getHighPriorityTasks();
+                                            setState(() {});
                                           }
                                         },
                                       ),
@@ -296,8 +221,8 @@ class _HomeScreenState extends State<HomeScreen> {
                   Padding(
                     padding: const EdgeInsets.all(8.0),
                     child: GestureDetector(
-                      onTap: ()async {
-                       await Navigator.push(
+                      onTap: () async {
+                        await Navigator.push(
                           context,
                           MaterialPageRoute(
                             builder:
@@ -306,15 +231,14 @@ class _HomeScreenState extends State<HomeScreen> {
                                   onDelete: (int? id) {
                                     if (id == null) return;
                                     // _onDelete(id);
-
                                   },
-                                  onEdit: (){
-                                   getTasksList();
+                                  onEdit: () {
+                                    getTasksList();
                                   },
                                 ),
                           ),
                         );
-                       getTasksList();
+                        getTasksList();
                       },
                       child: Container(
                         padding: EdgeInsets.all(8),
@@ -357,7 +281,7 @@ class _HomeScreenState extends State<HomeScreen> {
               if (id == null) return;
               _onDelete(id);
             },
-            onEdite: (){
+            onEdite: () {
               getTasksList();
             },
           ),

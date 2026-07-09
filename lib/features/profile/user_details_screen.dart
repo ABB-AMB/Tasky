@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:tasky/helper/custom_text_form_field.dart';
-
+import 'package:tasky/core/helper/custom_text_form_field.dart';
 import '../../services/preferences_manager.dart';
 
 class UserDetailsScreen extends StatefulWidget {
@@ -54,8 +53,14 @@ class _UserDetailsScreenState extends State<UserDetailsScreen> {
               ElevatedButton(
                 onPressed: () async {
                   if (_key.currentState!.validate()) {
-                    await PreferencesManager().setString("userName", userNameController.text);
-                    await PreferencesManager().setString("motivation_quote", bioController.text);
+                    await PreferencesManager().setString(
+                      "userName",
+                      userNameController.text,
+                    );
+                    await PreferencesManager().setString(
+                      "motivation_quote",
+                      bioController.text,
+                    );
                     Navigator.pop(context, true);
                   }
                 },

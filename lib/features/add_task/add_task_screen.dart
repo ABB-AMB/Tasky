@@ -1,7 +1,7 @@
 import 'dart:convert';
 
 import 'package:flutter/material.dart';
-import 'package:tasky/helper/custom_text_form_field.dart';
+import 'package:tasky/core/helper/custom_text_form_field.dart';
 import 'package:tasky/models/taskModel.dart';
 
 import '../../services/preferences_manager.dart';

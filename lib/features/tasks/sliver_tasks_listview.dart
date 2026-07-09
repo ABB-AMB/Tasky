@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:tasky/helper/taskItem.dart';
+import 'package:tasky/core/helper/taskItem.dart';
 import 'package:tasky/models/taskModel.dart';
 
 class SliverTasksListView extends StatefulWidget {
